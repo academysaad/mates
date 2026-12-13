@@ -3,12 +3,9 @@
 <head>
 <meta charset="utf-8">
 <title>Mates</title>
-<meta name="claude:search" content="Prototipo beta de una web de ejercicios de matemáticas con 10 niveles, de 1º de primaria a 2º de bachillerato. Se elige el curso (de 1º de primaria a 2º de bachillerato) o se mide el nivel. Tiene cuentas con registro (si se activa Firebase), racha de días, repaso de errores, simulacro de examen, panel diario con objetivo, puntuación de 0 a 100 por tema, medallas y pantalla de bienvenida, test de nivel adaptativo, práctica de cálculo con XP, rachas, vidas y pistas. Colores celestes y blancos. Parecido a Duolingo para mates.">
+<meta name="claude:search" content="Prototipo beta de una web de ejercicios de matemáticas con 10 niveles, de 1º de primaria a 2º de bachillerato. Se elige el curso (de 1º de primaria a 2º de bachillerato) o se mide el nivel. Tiene racha de días, repaso de errores, simulacro de examen, panel diario con objetivo, puntuación de 0 a 100 por tema, medallas y pantalla de bienvenida, test de nivel adaptativo, práctica de cálculo con XP, rachas, vidas y pistas. Colores celestes y blancos. Parecido a Duolingo para mates.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Practica matemáticas de 1º de primaria a 2º de bachillerato: ejercicios por curso y tema, test de nivel, racha diaria, repaso de errores y simulacros de examen.">
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f3faff;--card:#fff;--ink:#0d2b45;--mute:#5b7a93;--sky:#38a8e8;--sky2:#d6eefc;--ok:#1f9d63;--bad:#d64545;--line:#cfe6f5;
@@ -50,26 +47,6 @@ h2{margin:.2rem 0 .8rem}
 @media (prefers-reduced-motion:no-preference){.sym span{display:inline-block;animation:fl 3s ease-in-out infinite}.sym span:nth-child(2){animation-delay:.4s}.sym span:nth-child(3){animation-delay:.8s}.sym span:nth-child(4){animation-delay:1.2s}@keyframes fl{50%{transform:translateY(-12px)}}.grid>*{animation:pop .4s both}.grid>*:nth-child(3n+2){animation-delay:.06s}.grid>*:nth-child(3n){animation-delay:.12s}.sec:not(.off){transition:transform .15s,border-color .15s}.sec:not(.off):hover{transform:translateY(-3px);border-color:var(--sky)}button:not(:disabled):active{transform:scale(.96)}.q.yes{animation:yes .5s}.q.no{animation:no .4s}@keyframes yes{40%{transform:scale(1.15);color:var(--ok)}}@keyframes no{25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}}
 .q.yes{color:var(--ok)}.q.no{color:var(--bad)}h3{margin:1.6rem 0 .6rem}body{background-image:radial-gradient(var(--line) 1.2px,transparent 1.3px);background-size:26px 26px}.wide{max-width:1050px}.nav{display:flex;justify-content:space-between;align-items:center;padding:.7rem 1.5rem;gap:.5rem;flex-wrap:wrap;position:sticky;top:0;background:var(--bg);z-index:5;border-bottom:2px solid var(--line)}.nav .row{display:flex;gap:.6rem}.banner{display:flex;justify-content:space-between;align-items:center;gap:1rem;background:var(--sky);color:#04263d;border-radius:24px;padding:1.6rem;margin:1rem 0 1.5rem;flex-wrap:wrap}.banner h1{margin:0;font-size:2rem}.banner p{margin:.2rem 0 .8rem}.banner button{background:#04263d;color:#fff}.goal{display:flex;flex-direction:column;align-items:center;font-weight:900}.goal circle:first-child{stroke:#ffffff88}.goal circle:last-child{stroke:#04263d}.cc{padding:0;overflow:hidden}.cc .st{height:8px}.cc .ic{font-size:1.7rem;width:3rem;height:3rem;border-radius:14px;display:grid;place-items:center;margin:.8rem 0 .4rem;color:#04263d}.chip{display:inline-block;padding:.35rem .8rem;border-radius:99px;border:2px solid var(--line);margin:.2rem;font-size:.9rem;color:var(--mute)}.chip.on{background:var(--sky2);border-color:var(--sky);font-weight:700;color:var(--ink)}.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;max-width:1000px;margin:0 auto;padding:0 1.5rem 3rem}.feat p{margin:.3rem 0 0;color:var(--mute)}.q.w{font-size:1.4rem;font-weight:700;line-height:1.4}
 .week{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:1rem}.week p{margin:.2rem 0 0;color:var(--mute)}.days{display:flex;gap:.4rem}.dot{width:2.3rem;height:2.3rem;border-radius:50%;display:grid;place-items:center;border:2px solid var(--line);font-weight:700;color:var(--mute)}.dot.on{background:var(--sky2);border-color:var(--sky)}.dot.td{border-color:var(--ink)}
-
-:root{--bg:#f4f7fb;--card:#fff;--ink:#0e2540;--mute:#5a6e85;--sky:#2563eb;--sky2:#e3edfd;--line:#dbe4f0;--navy:#0e2540}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a1626;--card:#0f2238;--ink:#e8f0fa;--mute:#93a9c2;--sky:#5b9bff;--sky2:#17335a;--line:#22405f;--navy:#1d4e89}}
-:root[data-theme="dark"]{--bg:#0a1626;--card:#0f2238;--ink:#e8f0fa;--mute:#93a9c2;--sky:#5b9bff;--sky2:#17335a;--line:#22405f;--navy:#1d4e89}
-body{background-image:none;letter-spacing:.005em}
-h1,h2,h3{letter-spacing:-.01em;font-weight:800}
-button{color:#fff;border-radius:10px;font-weight:700}
-button.ghost{color:var(--ink);background:transparent}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) button:not(.ghost){color:#06192f}}
-.card,.sec{border-radius:14px;border-width:1px;box-shadow:0 1px 2px rgba(14,37,64,.07)}
-.sec:not(.off):hover{box-shadow:0 6px 18px rgba(14,37,64,.12)}
-.nav{background:var(--card);border-bottom:1px solid var(--line)}
-.banner{background:var(--navy);color:#fff;border-radius:18px}
-.banner button{background:#fff;color:#0e2540}
-.banner[style]{color:#0e2540}.banner[style] button{background:#0e2540;color:#fff}
-.goal circle:first-child{stroke:#ffffff44}.goal circle:last-child{stroke:#fff}
-.hero h1{color:var(--ink)}.hero h1::after{content:'';display:block;width:64px;height:6px;border-radius:3px;background:var(--sky);margin-top:.6rem}
-.bar{background:var(--sky2);height:10px}
-.chip.on{color:var(--ink)}
-.foot{text-align:center;color:var(--mute);font-size:.85rem;padding:1.5rem 1rem 2rem;border-top:1px solid var(--line);max-width:1000px;margin:0 auto}
 </style>
 </head>
 <body>
@@ -256,87 +233,6 @@ function playS(i){P={c:i,t:'mix',g:'mix',n:0,ok:0,lives:99,row:0,done:false};S.l
 var _course=course;course=function(i){_course(i);var g=document.querySelector('.grid');if(g)g.insertAdjacentHTML('afterbegin','<button class="sec" onclick="playS('+i+')"><b>📝 Simulacro de examen</b><small>10 ejercicios mezclados de todos los temas del curso</small></button>')};
 var _grp=group;group=function(i,g){if(g=='mix')course(i);else _grp(i,g)};
 MED.push(['3 días','3 días seguidos',function(){return dstreak()>=3}],['Semana completa','7 días seguidos',function(){return dstreak()>=7}],['Mes imparable','30 días seguidos',function(){return dstreak()>=30}]);
-/* ===== CUENTAS (Firebase). Pega aquí tu configuración: var FB_CONFIG={apiKey:'...',authDomain:'...',projectId:'...',appId:'...'}; ===== */
-var FB_CONFIG={apiKey:"AIzaSyAFRT5Qjw_3BDdtQMvlYdnLHKEtTgtXjUg",authDomain:"web-academysaad.firebaseapp.com",projectId:"web-academysaad",storageBucket:"web-academysaad.firebasestorage.app",messagingSenderId:"223795670880",appId:"1:223795670880:web:411ef15e4cf132675a3805"};
-var fbA=null,fbD=null,cloudT=null;
-var ERR={'auth/email-already-in-use':'Ese correo ya tiene cuenta. Inicia sesión.','auth/invalid-email':'El correo no es válido.','auth/weak-password':'La contraseña es muy corta (mínimo 6 caracteres).','auth/invalid-credential':'Correo o contraseña incorrectos.','auth/user-not-found':'Correo o contraseña incorrectos.','auth/wrong-password':'Correo o contraseña incorrectos.','auth/too-many-requests':'Demasiados intentos. Espera unos minutos.','auth/network-request-failed':'No hay conexión a internet.'};
-function cloudSave(){if(!fbD||!S.uid)return;clearTimeout(cloudT);cloudT=setTimeout(function(){fbD.collection('users').doc(S.uid).set({data:JSON.stringify(S),t:Date.now()}).catch(function(){})},1500)}
-var _sv=save;save=function(){_sv();cloudSave()};
-if(FB_CONFIG&&window.firebase){try{firebase.initializeApp(FB_CONFIG);fbA=firebase.auth();fbD=firebase.firestore();
- fbA.onAuthStateChanged(function(u){if(!u){S.uid=null;return}S.uid=u.uid;S.user=u.displayName||S.user;
-  fbD.collection('users').doc(u.uid).get().then(function(d){if(d.exists){var c=JSON.parse(d.data().data);if((c.xp||0)>=S.xp){S=Object.assign(S,c);S.uid=u.uid;S.user=u.displayName||c.user}}save();if(document.querySelector('.banner'))menu()}).catch(function(){})})}catch(e){fbA=null;fbD=null;window.fbErr=String(e&&e.message||e)}}else if(FB_CONFIG){window.fbErr='No se cargaron los scripts de Firebase.'}
-function auth(t){var reg=t=='Registrarse';
- $('<div class="wrap"><div class="nav" style="position:static;border:0"><button class="ghost" onclick="welcome()">Volver</button></div><div class="card center pop" style="max-width:420px;margin:2rem auto"><h2>'+t+'</h2>'+(fbA?'<p style="color:var(--mute)">'+(reg?'Crea tu cuenta para guardar tu progreso en cualquier dispositivo.':'Entra para recuperar tu progreso.')+'</p>'+(reg?'<input id="nick" placeholder="Tu apodo" maxlength="16"><br><br>':'')+'<input id="em" type="email" placeholder="Correo electrónico" autocomplete="email"><br><br><input id="pw" type="password" placeholder="Contraseña (mínimo 6)" autocomplete="'+(reg?'new-password':'current-password')+'"><div class="msg bad" id="am" aria-live="polite"></div><button onclick="doAuth('+reg+')">'+t+'</button>'+(reg?'<p style="font-size:.85rem;color:var(--mute)">Guardamos tu correo, tu apodo y tu progreso. Si tienes menos de 14 años, pide permiso a tu madre, padre o tutor.</p>':'<p><button class="ghost" onclick="resetPw()">He olvidado mi contraseña</button></p>'):'<p style="color:var(--mute)">Las cuentas aún no están activadas. Escribe un apodo para guardar tu progreso en este navegador.'+(window.fbErr?' (Error: '+window.fbErr+')':'')+'</p><input id="nick" placeholder="Tu apodo" maxlength="16"><br><br><button onclick="S.user=document.getElementById(\'nick\').value.trim()||\'Invitado\';save();menu()">'+t+'</button>')+'<p><button class="ghost" onclick="menu()">Seguir como invitado</button></p></div></div>')}
-function doAuth(reg){var e=document.getElementById('em').value.trim(),p=document.getElementById('pw').value,m=document.getElementById('am'),n=reg?document.getElementById('nick').value.trim():'';
- if(reg&&!n){m.textContent='Escribe un apodo.';return}
- var pr=reg?fbA.createUserWithEmailAndPassword(e,p).then(function(c){S.user=n;return c.user.updateProfile({displayName:n})}):fbA.signInWithEmailAndPassword(e,p);
- pr.then(function(){menu()}).catch(function(x){m.textContent=ERR[x.code]||'No se pudo completar. Inténtalo de nuevo.'})}
-function resetPw(){var e=document.getElementById('em').value.trim(),m=document.getElementById('am');if(!e){m.textContent='Escribe tu correo arriba y vuelve a pulsar.';return}fbA.sendPasswordResetEmail(e).then(function(){m.className='msg ok';m.textContent='Te hemos enviado un correo para cambiar la contraseña.'}).catch(function(){m.textContent='No se pudo enviar el correo.'})}
-function salir(){fbA.signOut().then(function(){S={user:null,xp:0,streak:0,lv:{suma:1,mult:1,comb:1},tested:false,best:{},sm:{},day:{d:'',n:0},tot:0,days:[],errs:[]};try{localStorage.removeItem('matesbeta')}catch(e){}welcome()})}
-head=function(){var d=dstreak();return '<div class="nav"><button class="ghost" style="border:0;font-size:1.3rem;color:var(--sky);padding:.3rem" onclick="menu()">∑ Mates</button><div class="stats"><span title="Días seguidos practicando">🔥 '+d+(d==1?' día':' días')+'</span><span>⭐ '+S.xp+' XP</span><span title="Aciertos seguidos">✔ '+S.streak+'</span>'+(S.uid?'<button class="ghost" style="padding:.3rem .8rem" onclick="salir()">Salir</button>':'')+'</div></div>'};
-function gen4(t,l){var a,b,c,d,k,n;
- switch(t){
- case 'entm':a=R(2,9);b=R(2,9);k=R(0,3);return k==0?{t:'(−'+a+') × '+b,a:-a*b}:k==1?{t:a+' × (−'+b+')',a:-a*b}:k==2?{t:'(−'+a+') × (−'+b+')',a:a*b}:{t:'−'+a*b+' ÷ '+b,a:-a};
- case 'divs':n=[12,18,20,24,28,30,36,40,45,48,50,60,72,84,90,96,100][R(0,16)];c=0;for(k=1;k<=n;k++)if(n%k==0)c++;return{t:'¿Cuántos divisores tiene '+n+'?',a:c,w:1};
- case 'decf':d=[2,4,5,8,10,20,25][R(0,6)];n=R(1,d-1);return{t:'Escribe en forma decimal '+n+'/'+d,a:Math.round(n/d*10000)/10000,w:1};
- case 'feq':a=R(1,5);b=R(a+1,9);k=R(2,6);return{t:'Completa: '+a+'/'+b+' = ☐/'+b*k,a:a*k,w:1};
- case 'fsum2':b=R(2,6);do{d=R(2,6)}while(d==b);a=R(1,b-1);c=R(1,d-1);return{t:'Completa: '+a+'/'+b+' + '+c+'/'+d+' = ☐/'+b*d,a:a*d+c*b,w:1};
- case 'fmul':b=R(2,7);a=R(1,b-1);d=R(2,7);c=R(1,d-1);return{t:'Completa: '+a+'/'+b+' × '+c+'/'+d+' = ☐/'+b*d,a:a*c,w:1};
- case 'fdiv':b=R(2,7);a=R(1,b-1);d=R(2,7);c=R(1,d-1);return{t:'Completa: '+a+'/'+b+' ÷ '+c+'/'+d+' = ☐/'+b*c,a:a*d,w:1};
- case 'propi':k=R(2,5);d=R(2,6);a=d*k;b=R(2,8);return{t:'Si '+a+' obreros tardan '+b+' días en una obra, ¿cuántos días tardan '+d+' obreros?',a:k*b,w:1};
- case 'rep':a=R(2,4);b=R(a+1,7);c=(a+b)*R(2,10);return{t:'Reparte '+c+' € de forma proporcional a '+a+' y '+b+'. ¿Cuánto recibe la parte de '+a+'?',a:c/(a+b)*a,w:1};
- }return null}
-var _g3=gen3;gen3=function(t,l){return gen4(t,l)||_g3(t,l)};
-Object.assign(TN,{entm:['Multiplicar y dividir enteros','Regla de los signos'],divs:['Divisores y múltiplos','Cuántos divisores tiene un número'],decf:['De fracción a decimal','Escribe la fracción en forma decimal'],feq:['Fracciones equivalentes','Completa el numerador'],fsum2:['Suma con distinto denominador','Denominador común'],fmul:['Multiplicación de fracciones','Numerador del resultado'],fdiv:['División de fracciones','Numerador del resultado'],propi:['Proporcionalidad inversa','Obreros y días'],rep:['Reparto proporcional','Reparte una cantidad']});
-Object.assign(GR,{t1:['Tema 1 · Números naturales y enteros',[['divs',7,7],['mcd',7,7],['mcm',7,7],['sumn',7,7],['entm',7,7],['comb',7,7]]],t2:['Tema 2 · Números decimales y fracciones',[['sumd',7,7],['decf',7,7],['feq',7,7],['fsim',7,7],['frac',7,7]]],t3:['Tema 3 · Operaciones con fracciones',[['fsum',7,7],['fsum2',7,7],['fmul',7,7],['fdiv',7,7]]],t4:['Tema 4 · Proporcionalidad',[['prop',7,7],['propi',7,7],['pct',7,7],['rep',7,7]]]});
-GR.pb[0]='Resolución de problemas';
-subs=function(i,g){return GR[g][1].filter(function(s){return s[1]<=i&&(s[2]==null||s[2]==i)}).map(function(s){return s[0]})};
-var _gs=groups;groups=function(i){return i==7?['pb','t1','t2','t3','t4']:_gs(i)};
-COURSES.forEach(function(c,i){c.topics=[].concat.apply([],groups(i).map(function(g){return subs(i,g)}));c.tx=groups(i).slice(0,3).map(function(g){return GR[g][0]}).join(', ')+' y más'});
-
-function gen5(t,l){var a,b,c,d,k,n,m,r,x;
- switch(t){
- case 'umed':r=[['km','m',1000],['m','cm',100],['cm','mm',10],['kg','g',1000],['l','ml',1000]][R(0,4)];a=R(2,9+l);return Math.random()<.5?{t:'Pasa '+a+' '+r[0]+' a '+r[1],a:a*r[2]}:{t:'Pasa '+a*r[2]+' '+r[1]+' a '+r[0],a:a};
- case 'ang2':a=R(10,80);return Math.random()<.5?{t:'¿Cuánto mide el ángulo complementario de '+a+'°?',a:90-a,w:1}:{t:'¿Cuánto mide el ángulo suplementario de '+(a+60)+'°?',a:120-a,w:1};
- case 'moda':m=R(1,9+l*2);r=[m,m,m];while(r.length<7){x=R(1,9+l*2);if(x!=m&&r.indexOf(x)<0)r.push(x)}r.sort(function(){return Math.random()-.5});return{t:'¿Cuál es la moda de '+r.join(', ')+'?',a:m,w:1};
- case 'lap':n=[4,5,10,20,25][R(0,4)];a=R(1,n-1);return{t:'En una bolsa hay '+a+' bolas rojas y '+(n-a)+' azules. ¿Qué porcentaje de probabilidad hay de sacar una roja?',a:a*100/n,w:1};
- case 'vol':a=R(2,5+l);return Math.random()<.5?{t:'Volumen de un cubo de arista '+a,a:a*a*a,w:1}:{t:'Volumen de un prisma de '+a+' × '+R(2,5)+' × '+R(2,4+l),a:0,w:1,f:1};
- case 'mono':a=R(2,9);b=R(2,9);c=R(1,a+b-1);return{t:'¿Cuál es el coeficiente de x al reducir '+a+'x + '+b+'x − '+c+'x?',a:a+b-c,w:1};
- case 'idn':a=R(2,9);return Math.random()<.5?{t:'Completa: (x + '+a+')² = x² + ☐x + '+a*a,a:2*a,w:1}:{t:'Completa: (x − '+a+')(x + '+a+') = x² − ☐',a:a*a,w:1};
- case 'nc':a=R(11,99)*Math.pow(10,R(1,4));return{t:'Al escribir '+a+' en notación científica, ¿cuánto vale el exponente de 10?',a:String(a).length-1,w:1};
- case 'suc':a=R(1,9);d=R(2,6);n=R(5,10+l);return{t:'En una progresión aritmética con a1 = '+a+' y diferencia '+d+', ¿cuánto vale el término número '+n+'?',a:a+(n-1)*d,w:1};
- case 'sucg':a=R(1,4);r=R(2,3);n=R(3,6);return{t:'En una progresión geométrica con a1 = '+a+' y razón '+r+', ¿cuánto vale el término número '+n+'?',a:a*Math.pow(r,n-1),w:1};
- case 'evpol':a=R(1,5);b=R(1,9);c=R(1,9);k=R(-3,4);return{t:'Si P(x) = '+a+'x² + '+b+'x + '+c+', calcula P('+k+')',a:a*k*k+b*k+c};
- case 'func':a=R(2,6);b=R(-9,9);k=R(-4,6);return{t:'Si f(x) = '+a+'x '+(b<0?'− '+(-b):'+ '+b)+', calcula f('+k+')',a:a*k+b};
- case 'pend':m=R(-4,5);a=R(0,4);b=R(-5,5);d=R(1,4);return{t:'¿Cuál es la pendiente de la recta que pasa por ('+a+', '+b+') y ('+(a+d)+', '+(b+m*d)+')?',a:m,w:1};
- case 'inec':a=R(2,5);x=R(1,6+l);b=R(1,9);return{t:'Resuelve '+a+'x + '+b+' > '+(a*x+b)+'. ¿Cuál es el menor entero que cumple la inecuación?',a:x+1,w:1};
- case 'trig':return [{t:'Completa: sen 30° = 1/☐',a:2,w:1},{t:'Completa: cos 60° = 1/☐',a:2,w:1},{t:'tg 45°',a:1},{t:'sen 90°',a:1},{t:'cos 0°',a:1},{t:'cos 90°',a:0},{t:'6 · sen 30°',a:3},{t:'4 · cos 60°',a:2},{t:'10 · tg 45°',a:10}][R(0,8)];
- case 'isim':c=R(1,20)*100;r=R(2,6);d=R(2,6);return{t:'Un capital de '+c+' € al '+r+'% anual durante '+d+' años (interés simple). ¿Cuántos euros de interés produce?',a:c*r*d/100,w:1};
- case 'vec':a=R(-4,6);b=R(-4,6);c=R(-4,6);d=R(-4,6);return{t:'Producto escalar de u = ('+a+', '+b+') y v = ('+c+', '+d+')',a:a*c+b*d,w:1};
- case 'det':a=R(-5,6);b=R(-5,6);c=R(-5,6);d=R(-5,6);return{t:'Determinante de la matriz de filas ('+a+', '+b+') y ('+c+', '+d+')',a:a*d-b*c,w:1};
- case 'combn':n=R(5,8);return{t:'¿De cuántas formas se pueden elegir 3 elementos entre '+n+'?',a:n*(n-1)*(n-2)/6,w:1};
- }return null}
-var _g4=gen3;gen3=function(t,l){return gen5(t,l)||_g4(t,l)};
-(function(){var _v=gen5;gen5=function(t,l){var q=_v(t,l);if(q&&q.f){var m=q.t.match(/(\d+) × (\d+) × (\d+)/);q.a=m[1]*m[2]*m[3];delete q.f}return q}})();
-Object.assign(TN,{umed:['Unidades de medida','Longitud, masa y capacidad'],ang2:['Ángulos','Complementarios y suplementarios'],moda:['Moda','El valor que más se repite'],lap:['Probabilidad','Regla de Laplace'],vol:['Volúmenes','Cubo y prisma'],mono:['Monomios','Reducir términos semejantes'],idn:['Identidades notables','Cuadrado de una suma y diferencia de cuadrados'],nc:['Notación científica','Potencias de 10'],suc:['Progresiones aritméticas','Término general'],sucg:['Progresiones geométricas','Término general'],evpol:['Valor numérico de polinomios','Calcula P(k)'],func:['Funciones lineales','Calcula f(k)'],pend:['Pendiente de una recta','Entre dos puntos'],inec:['Inecuaciones','Primer grado'],trig:['Razones trigonométricas','Ángulos notables'],isim:['Interés simple','Matemáticas financieras'],vec:['Vectores','Producto escalar'],det:['Determinantes','Matrices 2×2'],combn:['Combinaciones','Elegir sin orden']});
-var CS=[
-[['Sumas y restas',['sum','res','sumf']],['Problemas',['prob']],['Figuras y medidas',['perim','umed']]],
-[['Sumas y restas',['sum','res','sumf']],['Multiplicación',['mul']],['Problemas',['prob']],['Figuras y medidas',['perim','umed']]],
-[['Sumas y restas',['sum','res','sumf']],['Multiplicación y división',['mul','div','mulp']],['Medidas y figuras',['umed','perim','area']],['Problemas',['prob']]],
-[['Operaciones con naturales',['sum','res','mul','div','rest','comb']],['Fracciones y decimales',['frac','sumd','decf']],['Medidas y geometría',['umed','perim','area','ang2']],['Estadística y probabilidad',['media','moda']],['Problemas',['prob']]],
-[['Múltiplos y divisores',['divs','mcd','mcm']],['Fracciones',['frac','feq','fsim','fsum']],['Decimales y porcentajes',['sumd','decf','pct','mulp']],['Medidas y geometría',['umed','perim','area','ang','vol']],['Estadística y probabilidad',['media','moda','lap']],['Problemas',['prob']]],
-[['Números y potencias',['mul','pot','raiz','comb']],['Fracciones y decimales',['fsum2','fmul','fdiv','decf']],['Proporcionalidad y porcentajes',['prop','pct','aum']],['Medidas y geometría',['umed','area','vol','ang']],['Estadística y probabilidad',['media','moda','lap']],['Problemas',['prob']]],
-[['Números naturales',['mcd','mcm','divs','comb','pot']],['Números enteros',['sumn','entm']],['Fracciones y decimales',['decf','feq','fsim','fsum2','fmul','fdiv']],['Proporcionalidad y porcentajes',['prop','pct','aum']],['Álgebra',['mono','ecu']],['Geometría',['ang','area','pit','vol']],['Estadística y probabilidad',['media','moda','mediana','lap']],['Problemas',['prob']]],
-[['Álgebra',['mono','ecu','ecu2','idn']],['Geometría',['pit','area','vol','ang']],['Funciones',['func','pend']],['Estadística y probabilidad',['media','moda','mediana','lap']]],
-[['Números y potencias',['pot','raiz','nc','fsum2','decf']],['Proporcionalidad',['prop','propi','pct','aum']],['Progresiones',['suc','sucg']],['Polinomios',['mono','evpol','idn']],['Ecuaciones y sistemas',['ecu','ecu2','ec2','sis']],['Funciones',['func','pend']],['Geometría',['pit','area','vol','ang']],['Estadística y probabilidad',['media','moda','mediana','lap']],['Problemas',['prob']]],
-[['Números reales y potencias',['raiz','pot','nc','log']],['Polinomios',['evpol','idn']],['Ecuaciones, inecuaciones y sistemas',['ecu2','ec2','sis','inec']],['Funciones',['func','pend','evpol']],['Trigonometría',['trig','pit']],['Geometría',['area','vol']],['Estadística y combinatoria',['media','mediana','fact','comb2','lap']],['Matemáticas financieras',['isim','aum']],['Problemas',['prob']]],
-[['Álgebra',['ec2','sis','log','evpol']],['Funciones y límites',['lim1','lim2','func']],['Derivadas',['der','derp']],['Trigonometría',['trig']],['Vectores y geometría analítica',['vec','pend']],['Matrices y determinantes',['det']],['Estadística y combinatoria',['fact','comb2','combn','lap']],['Problemas',['prob']]],
-[['Matrices y determinantes',['det']],['Sistemas de ecuaciones',['sis']],['Límites',['lim1','lim2']],['Derivadas',['der','derp']],['Integrales',['int','intp']],['Vectores',['vec']],['Probabilidad y combinatoria',['fact','comb2','combn','lap']],['Logaritmos y funciones',['log','func']]]];
-CS.forEach(function(g,i){g.forEach(function(x,j){GR['c'+i+'_'+j]=[x[0],x[1].map(function(k){return [k,i,i]})]})});
-groups=function(i){var r=i==7?['pb','t1','t2','t3','t4']:[];CS[i].forEach(function(x,j){r.push('c'+i+'_'+j)});return r};
-COURSES.forEach(function(c,i){c.topics=[].concat.apply([],groups(i).map(function(g){return subs(i,g)}));c.tx=groups(i).slice(0,3).map(function(g){return GR[g][0]}).join(', ')+' y más'});
-var _w=welcome;welcome=function(){_w();document.getElementById('app').insertAdjacentHTML('beforeend','<footer class="foot">Mates · Practica matemáticas de 1º de primaria a 2º de bachillerato.</footer>')};
-
 welcome();
 </script>
 </body>
